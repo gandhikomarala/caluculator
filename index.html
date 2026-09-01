@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatrixCalc — Matrix & Linear Algebra Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; }
+    main { flex: 1; max-width: 1000px; margin: 0 auto; width: 100%; padding: 32px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 32px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(3, 80px); gap: 10px; margin: 16px 0; }
+    .matrix-grid input { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; text-align: center; color: #38bdf8; font-size: 18px; font-weight: 800; }
+    .btn { background: #3b82f6; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .out-box { background: #020617; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-top: 20px; font-size: 18px; font-weight: 800; color: #34d399; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2 style="color:#38bdf8;">🧮 MATRIX CALC — LINEAR ALGEBRA SUITE</h2>
+  </header>
+  <main>
+    <div class="card">
+      <h3>3x3 Matrix Determinant & Trace Calculator</h3>
+      <p style="color:#94a3b8; font-size:14px; margin-top:4px;">Enter matrix values below:</p>
+      <div class="matrix-grid">
+        <input type="number" id="m00" value="2">
+        <input type="number" id="m01" value="1">
+        <input type="number" id="m02" value="3">
+        <input type="number" id="m10" value="0">
+        <input type="number" id="m11" value="4">
+        <input type="number" id="m12" value="5">
+        <input type="number" id="m20" value="1">
+        <input type="number" id="m21" value="0">
+        <input type="number" id="m22" value="6">
+      </div>
+      <button class="btn" onclick="calcMatrix()">Compute Determinant & Trace</button>
+      <div class="out-box" id="matrix-res">
+        Determinant (det A) = 29 | Trace (tr A) = 12
+      </div>
+    </div>
+  </main>
+  <script>
+    function calcMatrix() {
+      const a = parseFloat(document.getElementById('m00').value);
+      const b = parseFloat(document.getElementById('m01').value);
+      const c = parseFloat(document.getElementById('m02').value);
+      const d = parseFloat(document.getElementById('m10').value);
+      const e = parseFloat(document.getElementById('m11').value);
+      const f = parseFloat(document.getElementById('m12').value);
+      const g = parseFloat(document.getElementById('m20').value);
+      const h = parseFloat(document.getElementById('m21').value);
+      const i = parseFloat(document.getElementById('m22').value);
+
+      const det = a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g);
+      const tr = a + e + i;
+      document.getElementById('matrix-res').innerText = `Determinant (det A) = ${det} | Trace (tr A) = ${tr}`;
+    }
+  </script>
+</body>
+</html>
