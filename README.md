@@ -17,7 +17,7 @@ MatrixCalc Pro — Linear Algebra & Numerical Analysis Engine is a production-gr
 
 ### 1. Set Up Python Virtual Environment
 ```bash
-git clone gandhikomarala/caluculator.git
+git clone git@github.com:gandhikomarala/caluculator.git
 cd caluculator
 python -m venv venv
 # Windows:
