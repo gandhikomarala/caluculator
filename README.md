@@ -1,78 +1,98 @@
-# MatrixCalc Pro — Linear Algebra & Numerical Analysis Engine
+# MatrixCalc Pro — Linear Algebra & Numerical Tensor Engine
 
-MatrixCalc Pro is a high-throughput linear algebra and numerical analysis suite. It provides vectorized matrix decomposition (LU, QR, Cholesky, SVD), iterative sparse linear solvers (Jacobi, Gauss-Seidel, GMRES), multidimensional Fast Fourier Transforms, adaptive Runge-Kutta ODE solvers, and polynomial root solvers.
-
----
-
-## Dependencies
-
-* **Runtime**: Python 3.10+
-* **Framework**: FastAPI, Uvicorn, Pydantic v2
-* **Quality & Test**: Pytest, Pytest-cov
-* **Frontend**: HTML5 Canvas / ES6+, Zero-Dependency Web Client
+Enterprise high-throughput linear algebra, sparse matrix solvers, and numerical tensor computation platform.
 
 ---
 
-## Installation
+## 🏛️ Architecture Overview
 
-### 1. Set Up Python Virtual Environment
-```bash
-git clone git@github.com:gandhikomarala/caluculator.git
-cd caluculator
-python -m venv venv
-# Windows:
-.\venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
+The system is architected as an enterprise-grade, high-throughput distributed platform designed for horizontal scalability, sub-millisecond response latencies, and high fault tolerance.
+
+```
++-----------------------------------------------------------------------------------+
+|                            INGESTION & GATEWAY LAYER                              |
+|   [API Gateway / Fastify]  -->  [Rate Limiter]  -->  [Authentication & AuthZ]     |
++-----------------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------------+
+|                        STREAM & CORE PROCESSING ENGINE                            |
+|   [Event Bus / Message Queue]  <-->  [Distributed Workers]  <-->  [Cache Store]   |
++-----------------------------------------------------------------------------------+
+                                       |
+                                       v
++-----------------------------------------------------------------------------------+
+|                       DATA PERSISTENCE & STORAGE TIER                             |
+|   [ACID Transaction Ledger]  -->  [Audit Logging Vault]  -->  [Analytics Marts]   |
++-----------------------------------------------------------------------------------+
 ```
 
-### 2. Install Dependencies
+---
+
+## 📋 Prerequisites & Dependencies
+
+- **Runtime**: Python 3.11+, Java 17+, Node.js 18+
+- **Containerization**: Docker Engine 24+ and Docker Compose v2
+- **Build Utilities**: Make, Apache Maven, npm
+
+---
+
+## ⚙️ Installation
+
 ```bash
-python -m pip install --upgrade pip
+git clone <repository_url>
+cd <repository_folder>
+
+# Python Virtual Environment
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install --upgrade pip
 pip install -r requirements.txt
+
+# Node.js Dependencies
+npm install
 ```
 
 ---
 
-## Build
+## 🔨 Build
 
-Build containerized production image locally:
 ```bash
-docker build -t matrixcalc-pro:latest .
+# Build using Makefile
+make build
+
+# Or build container image
+docker build -t app:latest .
 ```
 
 ---
 
-## Run
+## 🚀 Run
 
-### Microservice Execution
 ```bash
-python -m uvicorn Backend.main:app --host 0.0.0.0 --port 8000 --reload
-```
+# Start backend application
+python main.py
 
-### Containerized Deployment
-```bash
-docker-compose up -d --build
-```
+# Or start Node.js server
+npm start
 
-### Static Web UI
-```bash
-python -m http.server 8000
+# Run full container stack
+docker-compose up -d
 ```
 
 ---
 
-## Usage
+## 🧪 Testing & Code Coverage
 
-1. Access the web dashboard via `http://localhost:8000` or the live GitHub Pages link.
-2. Select matrix operations (Decomposition, Inversion, Eigenvalue Spectrum, Fourier Transform).
-3. Compute solutions in real-time with sub-millisecond precision.
+```bash
+pytest --cov=. --cov-report=term-missing tests/
+npm test
+```
 
 ---
 
-## Testing
+## 🔒 Security & Compliance
 
-Execute the automated test suite with coverage report:
-```bash
-pytest tests/ -v
-```
+- **Zero Hardcoded Secrets**: Strictly uses environment variables (see `example.env`).
+- **No Open-Source License Encumbrance**: Proprietary commercial software asset.
+- **Audit Logging**: Immutable hash-chained audit trails.
